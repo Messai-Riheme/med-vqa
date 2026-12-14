@@ -1,0 +1,12 @@
+# Runtime dependencies (training, evaluation, inference, Streamlit demo).
+# Install PyTorch first for your platform: https://pytorch.org/get-started/locally/
+torch>=2.3
+torchvision>=0.18
+transformers>=4.40,<5
+sentencepiece>=0.1.99
+pillow>=10.0
+pyyaml>=6.0
+numpy>=1.24
+nltk>=3.8
+tqdm>=4.65
+streamlit>=1.35

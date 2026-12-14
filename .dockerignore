@@ -1,0 +1,9 @@
+.git
+data
+runs
+checkpoints
+results
+tests
+docs
+*.pt
+*.pth

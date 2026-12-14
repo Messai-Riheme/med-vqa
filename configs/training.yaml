@@ -1,0 +1,42 @@
+# Initial, UNTUNED defaults sized for a 16 GB GPU (Colab T4). See docs/methodology.md.
+seed: 42
+deterministic: false
+output_dir: runs/vit-large_bluebert_coattn_t5-large
+batch_size: 8
+eval_batch_size: 16
+grad_accum_steps: 4          # effective batch size 32
+max_grad_norm: 1.0
+weight_decay: 0.01
+warmup_ratio: 0.1
+scheduler: linear            # linear | cosine
+amp: true                    # fp16 autocast for encoders/fusion; T5 always runs in fp32
+gradient_checkpointing: true
+num_workers: 2
+selection_metric: exact_match   # selected on VALIDATION only
+val_num_beams: 1
+test_num_beams: 4
+max_new_tokens: 32
+early_stopping_patience: 4
+phases:
+  - name: fusion_warmup
+    epochs: 5
+    optimizer: adamw
+    lr_fusion: 3.0e-4
+    train_generator: false
+    vision_unfrozen_layers: 0
+    text_unfrozen_layers: 0
+  - name: generator_finetune
+    epochs: 15
+    optimizer: adafactor
+    lr_fusion: 1.0e-4
+    lr_generator: 3.0e-4
+    train_generator: true
+  - name: encoder_finetune
+    epochs: 10
+    optimizer: adafactor
+    lr_fusion: 5.0e-5
+    lr_generator: 1.0e-4
+    lr_encoders: 1.0e-5
+    train_generator: true
+    vision_unfrozen_layers: 4
+    text_unfrozen_layers: 4

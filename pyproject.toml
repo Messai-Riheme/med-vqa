@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medvqa"
+version = "0.1.0"
+description = "Medical Visual Question Answering with ViT-Large, BlueBERT, co-attention fusion and T5-Large"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "torch>=2.3",
+    "torchvision>=0.18",
+    "transformers>=4.40,<5",
+    "sentencepiece>=0.1.99",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+    "numpy>=1.24",
+    "nltk>=3.8",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.35"]
+data = ["datasets>=2.19,<4"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+medvqa-train = "medvqa.training.train:main"
+medvqa-eval = "medvqa.evaluation.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: tests that download pretrained weights (deselect with -m 'not network')"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "app", "tests"]
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["medvqa", "helpers", "ui"]

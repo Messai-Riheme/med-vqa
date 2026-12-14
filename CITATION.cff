@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Med-VQA: A Multimodal Deep Learning System for Medical Visual Question Answering"
+type: software
+license: MIT
+version: 0.1.0
+date-released: 2026-12-14
+authors:
+  - family-names: Messai
+    given-names: Rihem
+  - family-names: Bahloul
+    given-names: Sahar
+repository-code: "https://github.com/Messai-Riheme/med-vqa"
+abstract: >-
+  Medical Visual Question Answering research from a final-year project (ISIMS Sfax, University of
+  Sfax, 2025): experimental comparison of image encoders, biomedical text encoders, fusion
+  strategies and decoders on VQA-RAD and Path-VQA, and an organized, tested PyTorch implementation
+  of the retained generative model combining ViT-Large, BlueBERT, bidirectional cross-attention and
+  T5-Large.
+keywords:
+  - medical visual question answering
+  - multimodal learning
+  - vision transformer
+  - BlueBERT
+  - T5
+  - cross-attention

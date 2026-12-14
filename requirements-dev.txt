@@ -1,0 +1,4 @@
+-r requirements.txt
+datasets>=2.19,<4   # only needed by scripts/prepare_data.py
+pytest>=8.0
+ruff>=0.5

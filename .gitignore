@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Large artefacts: never commit weights, archives or datasets
+*.pth
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+*.zip
+*.tar
+*.tar.gz
+/checkpoints/
+/runs/
+/data/
+.cache/
+
+# Results: keep the folder, ignore bulky run output
+results/*
+!results/.gitkeep
+!results/README.md
+
+# Secrets and local settings
+.env
+.streamlit/secrets.toml
+*.key
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

@@ -1,0 +1,9 @@
+# Dataset layout produced by scripts/prepare_data.py (or the original VQA-RAD OSF release).
+name: vqa-rad
+root: data/vqa-rad
+train_json: trainset.json
+test_json: testset.json
+val_json: null            # null -> validation is carved out of the training set by image
+image_dir: images
+val_fraction: 0.1         # fraction of training *images* held out for validation
+split_seed: 42
